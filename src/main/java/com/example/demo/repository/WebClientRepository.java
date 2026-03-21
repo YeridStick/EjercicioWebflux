@@ -5,6 +5,7 @@ import com.example.demo.entity.productEntity.Product;
 import com.example.demo.entity.cartEntity.Cart;
 import com.example.demo.entity.userEntity.User;
 import org.springframework.stereotype.Repository;
+import org.springframework.web.reactive.function.client.WebClient;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
@@ -15,11 +16,12 @@ import reactor.core.publisher.Mono;
 @Repository
 public class WebClientRepository {
 
-    private final WebClientConfig webClientConfig;
+    private final WebClient jsonPlaceholderClient;
 
-    public WebClientRepository(WebClientConfig webClientConfig) {
-        this.webClientConfig = webClientConfig;
+    public WebClientRepository(WebClient jsonPlaceholderClient) {
+        this.jsonPlaceholderClient = jsonPlaceholderClient;
     }
+
 
     /*
      * EJERCICIO 1: Listar todos los productos
