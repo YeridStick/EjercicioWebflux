@@ -25,8 +25,6 @@ public class WebClientRepository {
      * Objetivo: Mapear una lista JSON a un flujo reactivo.
      */
 
-
-
     /*
      * EJERCICIO 2: Obtener un producto por ID
      * Endpoint: GET /products/{id}
