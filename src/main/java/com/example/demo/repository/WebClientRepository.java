@@ -62,4 +62,10 @@ public class WebClientRepository {
      * Objetivo: Mapear la entidad User que incluye la clase anidada Address.
      */
 
+    /*
+     * EJERCICIO EXTRA: Obtener un carrito por su ID único
+     * Endpoint: GET /carts/{id}
+     * Retorno esperado: Mono<Cart>
+     * Objetivo: Obtener la estructura del carrito para luego enriquecerla.
+     */
 }
