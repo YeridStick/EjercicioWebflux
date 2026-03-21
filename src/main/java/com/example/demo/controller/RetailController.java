@@ -21,8 +21,8 @@ public class RetailController {
      * ENDPOINT 1: Catálogo Filtrado
      * URL: GET /api/retail/products/filter?category={cat}&minPrice={price}
      * Retorno: Flux<Product>
-     * OBJETIVO: Invocar al servicio para obtener productos filtrados.
-     * Nota: Mostrar cómo recibir RequestParams de forma reactiva.
+     * OBJETIVO: Invocar a retailService.getExpensiveProductsByCategory().
+     * Nota: Capturar parámetros de consulta y pasarlos al flujo reactivo.
      */
 
 
@@ -30,7 +30,8 @@ public class RetailController {
      * ENDPOINT 2: Detalle de Producto
      * URL: GET /api/retail/products/{id}
      * Retorno: Mono<Product>
-     * OBJETIVO: Buscar un producto específico por su ID.
+     * OBJETIVO: Invocar a retailService para obtener un producto por ID.
+     * Nota: Uso de @PathVariable para identificar el recurso.
      */
 
 
@@ -38,17 +39,17 @@ public class RetailController {
      * ENDPOINT 3: Carrito Enriquecido (EL PLATO FUERTE)
      * URL: GET /api/retail/cart/{cartId}/details
      * Retorno: Mono<EnrichedCartResponse>
-     * OBJETIVO: Este endpoint debe llamar a la lógica más compleja del Service,
-     * donde se cruzan datos de Carrito, Usuario y Productos.
+     * OBJETIVO: Orquestar la llamada al servicio que une Cart, User y Product.
+     * Nota: Es el ejemplo perfecto de "Data Enrichment" en Retail.
      */
 
 
     /*
      * ENDPOINT 4: Dashboard de Usuario
      * URL: GET /api/retail/user/{userId}/dashboard
-     * Retorno: Mono<UserDashboardDTO>
-     * OBJETIVO: Demostrar cómo se entrega una respuesta compuesta (ZIP)
-     * que une perfil y lista de compras.
+     * Retorno: Mono<Object> (O el DTO que definas para el Dashboard)
+     * OBJETIVO: Llamar al método del Service que usa Mono.zip() para unir
+     * el perfil del usuario con su historial de carritos.
      */
 
 
@@ -56,7 +57,8 @@ public class RetailController {
      * ENDPOINT 5: Categorías Únicas
      * URL: GET /api/retail/categories/sorted
      * Retorno: Flux<String>
-     * OBJETIVO: Devolver las categorías procesadas (Mayúsculas y Ordenadas).
+     * OBJETIVO: Devolver el listado de categorías procesado por el Service.
+     * Nota: Mostrar cómo WebFlux hace el streaming de Strings de forma nativa.
      */
 
 }

@@ -1,5 +1,9 @@
 package com.example.demo.service;
 
+import com.example.demo.entity.productEntity.Product;
+import com.example.demo.entity.cartEntity.Cart;
+import com.example.demo.entity.userEntity.User;
+import com.example.demo.dto.EnrichedCartResponse;
 import com.example.demo.repository.WebClientRepository;
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
@@ -16,42 +20,45 @@ public class RetailService {
 
     /*
      * RETO 1: Filtrado y Transformación Reactiva
-     * Objetivo: Obtener todos los productos, pero solo retornar los que
-     * pertenecen a una categoría específica y cuyo precio sea mayor a un valor dado.
-     * Operadores sugeridos: .filter(), .map()
+     * Objetivo: Llamar a webClientRepository.getAllProducts(), filtrar por categoría
+     * y por precio mínimo.
+     * Retorno: Flux<Product>
+     * Operadores: .filter(), .map()
      */
 
 
     /*
      * RETO 2: Orquestación en Paralelo (ZIP)
-     * Objetivo: Crear un "Perfil de Usuario Completo" que combine en una sola respuesta
-     * los datos del Usuario y su lista de Carritos (compras realizadas).
-     * Operadores sugeridos: Mono.zip(), .collectList()
+     * Objetivo: Combinar el Mono<User> con el Flux<Cart> de un usuario.
+     * Retorno: Un objeto que contenga el User y su List<Cart>.
+     * Operadores: Mono.zip(), .collectList()
      */
 
 
     /*
-     * RETO 3: Enriquecimiento de Datos (EL MODELO RETAIL)
-     * Objetivo: Dado un ID de carrito, el servicio debe buscar el carrito,
-     * y por cada "productId" dentro de él, debe ir a buscar el detalle del producto
-     * (nombre y precio) para calcular el total de la venta.
-     * Operadores sugeridos: .flatMap(), .zipWith(), .reduce()
+     * RETO 3: Enriquecimiento de Datos (MODELO RETAIL)
+     * Objetivo: Obtener un Cart por ID. Por cada CartItem, buscar su Product
+     * en el repositorio para obtener el nombre y precio.
+     * Retorno: Mono<EnrichedCartResponse> (usando ProductSummary para los ítems).
+     * Operadores: .flatMap(), .map(), .collectList()
      */
 
 
     /*
      * RETO 4: Resiliencia y Fallbacks
-     * Objetivo: Intentar obtener un producto. Si el producto no existe o la API falla,
-     * retornar un "Producto por defecto" o una lista vacía sin romper el flujo.
-     * Operadores sugeridos: .onErrorResume(), .switchIfEmpty()
+     * Objetivo: Intentar obtener un Product por ID. Si falla o viene vacío,
+     * retornar una instancia de Product con valores por defecto (usando @Builder o constructor).
+     * Retorno: Mono<Product>
+     * Operadores: .onErrorResume(), .switchIfEmpty()
      */
 
 
     /*
      * RETO 5: Optimización de Streams
-     * Objetivo: Obtener los nombres de todas las categorías y devolverlas
-     * en orden alfabético y en mayúsculas.
-     * Operadores sugeridos: .distinct(), .sort(), .map()
+     * Objetivo: Obtener el Flux<String> de categorías, asegurar que no haya repetidos
+     * y devolverlas ordenadas alfabéticamente en Mayúsculas.
+     * Retorno: Flux<String>
+     * Operadores: .distinct(), .sort(), .map()
      */
 
 }
