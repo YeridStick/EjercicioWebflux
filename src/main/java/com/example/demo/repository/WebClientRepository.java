@@ -26,6 +26,7 @@ public class WebClientRepository {
      */
 
 
+
     /*
      * EJERCICIO 2: Obtener un producto por ID
      * Endpoint: GET /products/{id}
