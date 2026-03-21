@@ -19,52 +19,56 @@ public class RetailService {
     }
 
     /*
-     * RETO 1: Filtrado, Resiliencia y Mutabilidad con AtomicReference
+     * RETO 1: Filtrado, Resiliencia y Mutabilidad Funcional
+     * * Contexto: Si no hay productos en un rango de precio, el sistema debe ser capaz
+     * de ampliar la búsqueda automáticamente.
      * * Objetivo:
-     * 1. Llamar a webClientRepository.getProducts().
-     * 2. Filtrar por categoría y un precio máximo inicial.
-     * 3. Si el flujo queda vacío (switchIfEmpty), lanzar un error para activar el reintento.
-     * 4. Usar retryWhen para reintentar la búsqueda incrementando el precio dinámicamente.
-     * * Conceptos Clave:
-     * - AtomicReference: Para manejar el precio de forma segura entre hilos (Thread-safe).
-     * - switchIfEmpty: Para detectar cuándo el filtro no dejó resultados.
-     * - retryWhen: Para aplicar una estrategia de reintento funcional y elegante.
-     * * Retorno: Flux<Product>
+     * 1. Consultar productos y filtrar por categoría/precio.
+     * 2. Si no hay resultados, emitir un error para activar la lógica de reintento.
+     * 3. Incrementar el precio dinámicamente usando AtomicReference (Thread-safe).
+     * * Conceptos: switchIfEmpty para control de flujo y retryWhen para resiliencia.
      */
 
 
     /*
-     * RETO 2: Orquestación en Paralelo (ZIP)
-     * Objetivo: Combinar el Mono<User> con el Flux<Cart> de un usuario.
-     * Retorno: Un objeto que contenga el User y su List<Cart>.
-     * Operadores: Mono.zip(), .collectList()
+     * RETO 2: Orquestación en Paralelo y Composición (User Dashboard)
+     * * Contexto: Optimizar el tiempo de respuesta uniendo datos de perfil y compras.
+     * * Objetivo:
+     * 1. Ejecutar en paralelo la búsqueda del Usuario y sus Carritos.
+     * 2. Sincronizar ambos flujos mediante Mono.zip().
+     * 3. Mapear a un DTO final que consolide la información del cliente.
+     * * Conceptos: Paralelismo reactivo y manejo de Tuplas.
      */
 
 
     /*
-     * RETO 3: Enriquecimiento de Datos (MODELO RETAIL)
-     * Objetivo: Obtener un Cart por ID. Por cada CartItem, buscar su Product
-     * en el repositorio para obtener el nombre y precio.
-     * Retorno: Mono<EnrichedCartResponse> (usando ProductSummary para los ítems).
-     * Operadores: .flatMap(), .map(), .collectList()
+     * RETO 3: Enriquecimiento de Datos (Orquestación Cross-Entity)
+     * * Contexto: El carrito solo tiene IDs; el usuario necesita ver nombres y totales.
+     * * Objetivo:
+     * 1. Obtener el carrito base por su ID único.
+     * 2. Por cada item, "saltar" al repositorio de productos (getProductById) para traer el detalle.
+     * 3. Calcular subtotales y un gran total final de la orden.
+     * * Conceptos: flatMap para encadenar flujos asíncronos y collectList para re-agrupar.
      */
 
 
     /*
-     * RETO 4: Resiliencia y Fallbacks
-     * Objetivo: Intentar obtener un Product por ID. Si falla o viene vacío,
-     * retornar una instancia de Product con valores por defecto (usando @Builder o constructor).
-     * Retorno: Mono<Product>
-     * Operadores: .onErrorResume(), .switchIfEmpty()
+     * RETO 4: Gestión de Fallas y Valores Predeterminados (Fallbacks)
+     * * Contexto: Si un servicio externo falla, la experiencia del usuario no debe romperse.
+     * * Objetivo:
+     * 1. Intentar obtener un producto por ID.
+     * 2. Si ocurre un error o el producto no existe, retornar un objeto "Placeholder" seguro.
+     * * Conceptos: onErrorResume (errores) y switchIfEmpty (vacíos).
      */
 
 
     /*
-     * RETO 5: Optimización de Streams
-     * Objetivo: Obtener el Flux<String> de categorías, asegurar que no haya repetidos
-     * y devolverlas ordenadas alfabéticamente en Mayúsculas.
-     * Retorno: Flux<String>
-     * Operadores: .distinct(), .sort(), .map()
+     * RETO 5: Optimización y Transformación de Flujos
+     * * Contexto: Preparar datos maestros para filtros en el frontend.
+     * * Objetivo:
+     * 1. Obtener todas las categorías.
+     * 2. Limpiar duplicados, normalizar a mayúsculas y ordenar alfabéticamente.
+     * * Conceptos: Operadores de filtrado (distinct) y ordenamiento (sort).
      */
 
 }
