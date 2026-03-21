@@ -19,11 +19,17 @@ public class RetailService {
     }
 
     /*
-     * RETO 1: Filtrado y Transformación Reactiva
-     * Objetivo: Llamar a webClientRepository.getAllProducts(), filtrar por categoría
-     * y por precio mínimo.
-     * Retorno: Flux<Product>
-     * Operadores: .filter(), .map()
+     * RETO 1: Filtrado, Resiliencia y Mutabilidad con AtomicReference
+     * * Objetivo:
+     * 1. Llamar a webClientRepository.getProducts().
+     * 2. Filtrar por categoría y un precio máximo inicial.
+     * 3. Si el flujo queda vacío (switchIfEmpty), lanzar un error para activar el reintento.
+     * 4. Usar retryWhen para reintentar la búsqueda incrementando el precio dinámicamente.
+     * * Conceptos Clave:
+     * - AtomicReference: Para manejar el precio de forma segura entre hilos (Thread-safe).
+     * - switchIfEmpty: Para detectar cuándo el filtro no dejó resultados.
+     * - retryWhen: Para aplicar una estrategia de reintento funcional y elegante.
+     * * Retorno: Flux<Product>
      */
 
 
